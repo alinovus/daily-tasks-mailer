@@ -1,12 +1,14 @@
 #!/bin/bash
 
+set -e
+
 # Install Vercel CLI
 npm install -g vercel
 
 # Login to Vercel (opens browser)
 vercel login
 
-# Deploy to Vercel and link to GitHub repo
+# Deploy to Vercel and link the local project
 vercel --prod
 
 echo "Done! Your app is live on Vercel."

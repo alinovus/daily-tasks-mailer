@@ -212,8 +212,10 @@ function buildIcs(tasks, today) {
     lines.push("BEGIN:VEVENT");
     lines.push(`UID:task-${index + 1}-${timestamp}@dailytasksmailer`);
     lines.push(`DTSTAMP:${dtStamp}`);
-    lines.push(`DTSTART;TZID=UTC:${datePart}T${toIcsTime(task.startTime)}`);
-    lines.push(`DTEND;TZID=UTC:${datePart}T${toIcsTime(task.endTime)}`);
+    // Keep user-entered wall-clock times floating so calendar apps import them
+    // without shifting the hour because of a mismatched timezone conversion.
+    lines.push(`DTSTART:${datePart}T${toIcsTime(task.startTime)}`);
+    lines.push(`DTEND:${datePart}T${toIcsTime(task.endTime)}`);
     lines.push(`SUMMARY:${escapeIcsText(task.title)}`);
     lines.push(`DESCRIPTION:${escapeIcsText(task.description)}`);
     lines.push("STATUS:CONFIRMED");
